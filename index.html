@@ -228,7 +228,17 @@
   .cheese-carousel-arrow svg { width:1rem; height:1rem; }
   @media (max-width:899px) { .hero-cheese { width:clamp(13rem,57vw,22rem); right:-1.5rem; top:40%; opacity:.78; } .hero-shade { background:linear-gradient(to top,rgba(23,17,14,.97) 0%,rgba(23,17,14,.72) 42%,rgba(23,17,14,.08) 100%); } .cheese-carousel-stage { height:clamp(19rem,62vw,29rem); } .cheese-card[data-offset="0"] { left:15%; width:70%; } .cheese-card[data-offset="-1"] { width:30%; } .cheese-card[data-offset="1"] { left:70%; width:30%; } }
   @media (max-width:520px) { .cheese-carousel-stage { height:clamp(17rem,76vw,23rem); } .cheese-card[data-offset="0"] { left:14%; width:72%; } .cheese-card[data-offset="-1"] { width:30%; } .cheese-card[data-offset="1"] { left:70%; width:30%; } .cheese-card-label { left:.75rem; bottom:.75rem; font-size:1.15rem; } }
-  @media (prefers-reduced-motion:reduce) { .cheese-card,.cheese-card img,.cheese-card-label { transition:none!important; } .cheese-progress-tab[aria-selected="true"] span { animation:none; transform:scaleX(1); } }  /* ---------- Introduction ---------- */
+  @media (prefers-reduced-motion:reduce) { .cheese-card,.cheese-card img,.cheese-card-label { transition:none!important; } .cheese-progress-tab[aria-selected="true"] span { animation:none; transform:scaleX(1); } }  /* ---------- Bandeau Noël ---------- */
+  .noel-teaser { padding-bottom: clamp(3rem, 7vw, 6rem); }
+  .noel-teaser-card { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.4rem, 3.5vw, 2.8rem); text-decoration: none; background: linear-gradient(110deg, rgba(179, 32, 47, .5) 0%, rgba(47, 93, 58, .4) 100%), var(--ink-2); border: 1px solid rgba(227, 184, 87, .55); border-radius: 3px; transition: transform .25s ease, border-color .25s ease; }
+  .noel-teaser-card:hover { transform: translateY(-2px); border-color: #E3B857; }
+  .noel-teaser-text { display: grid; gap: .3rem; max-width: 40rem; }
+  .noel-teaser-eyebrow { color: #E3B857; font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; }
+  .noel-teaser-title { font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1.1; }
+  .noel-teaser-sub { color: var(--muted); }
+  .noel-teaser-cta { flex: none; padding: .85rem 1.4rem; background: #E3B857; color: #1a0f08; font-weight: 500; border-radius: 2px; }
+
+  /* ---------- Introduction ---------- */
   .intro { padding-block: clamp(5rem, 12vw, 10rem); }
   .lead { font-family: var(--serif); font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.3; font-weight: 300; }
   .lead::first-letter {
@@ -406,6 +416,7 @@
       <a href="#plateaux">Charcuterie</a>
       <a href="#rotisserie">Rôtisserie</a>
       <a href="#fromages">Fromagerie</a>
+      <a href="noel.html">Noël</a>
       <a href="#horaires">Horaires</a>
     </nav>
   </div>
@@ -438,6 +449,19 @@
           <figcaption>Retrouvez-nous au 18 rue Pocquet de Livonnières, à Angers.</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="noel-teaser" aria-label="Fêtes de Noël et Nouvel An">
+    <div class="wrap">
+      <a class="noel-teaser-card" href="noel.html">
+        <span class="noel-teaser-text">
+          <span class="noel-teaser-eyebrow">Fêtes de fin d'année</span>
+          <span class="noel-teaser-title">Menu de Noël à 29,90&nbsp;€ et planche de raclette du 31</span>
+          <span class="noel-teaser-sub">Commandes dès le 1<sup>er</sup> décembre, par téléphone ou en boutique.</span>
+        </span>
+        <span class="noel-teaser-cta">Voir le menu →</span>
+      </a>
     </div>
   </section>
 

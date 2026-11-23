@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17110E">
+<meta name="description" content="Menu de Noël à 29,90 € et planche de raclette pour le 31 décembre chez Bon Appetit, à Angers. Commandes dès le 1er décembre.">
+<title>Fêtes de Noël et Nouvel An – Bon Appetit, Angers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #17110E;
+    --ink-2: #1F1813;
+    --paper: #F3E9DC;
+    --muted: #B9A996;
+    --line: rgba(243, 233, 220, .18);
+    --ember: #E8853A;
+    --noel-red: #B3202F;
+    --noel-green: #2F5D3A;
+    --gold: #E3B857;
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Jost", "Helvetica Neue", Arial, system-ui, sans-serif;
+    --pad: clamp(1.25rem, 5vw, 4.5rem);
+    --gutter: clamp(1rem, 2.4vw, 2rem);
+    --maxw: 1200px;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); font-weight: 300; font-size: 1.0625rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+  p { margin: 0; }
+  address { font-style: normal; }
+  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
+
+  /* Boutons */
+  .btn { display: inline-flex; align-items: center; gap: .7rem; padding: .95rem 1.5rem; background: var(--ember); color: #1a0f08; font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none; border-radius: 2px; transition: background-color .2s ease, transform .2s ease; }
+  .btn:hover { background: #F19A57; }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+  .btn--gold { background: var(--gold); }
+  .btn--gold:hover { background: #f0c86f; }
+  .btn--ghost { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px var(--gold); }
+  .btn--ghost:hover { background: rgba(227, 184, 87, .14); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 1.4rem var(--pad) clamp(3rem, 8vw, 6rem); background: radial-gradient(70% 90% at 80% 10%, rgba(179, 32, 47, .55) 0%, rgba(179, 32, 47, 0) 70%), radial-gradient(60% 80% at 5% 100%, rgba(47, 93, 58, .45) 0%, rgba(47, 93, 58, 0) 70%), var(--ink); border-bottom: 1px solid var(--line); }
+  .topbar { position: relative; z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; max-width: var(--maxw); margin-inline: auto; }
+  .wordmark { font-family: var(--serif); font-style: italic; font-size: 1.9rem; line-height: 1; text-decoration: none; }
+  .topbar nav { display: flex; gap: clamp(1.1rem, 3vw, 2.25rem); flex-wrap: wrap; }
+  .topbar nav a { font-size: .98rem; text-decoration: none; padding-block: .25rem; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1px no-repeat; transition: background-size .25s ease; }
+  .topbar nav a:hover, .topbar nav a[aria-current] { background-size: 100% 1px; }
+  .hero-body { position: relative; z-index: 2; max-width: var(--maxw); margin-inline: auto; padding-top: clamp(3rem, 9vw, 6rem); display: grid; gap: 1.6rem; justify-items: start; }
+  .eyebrow { color: var(--gold); font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: .95; letter-spacing: -.02em; max-width: 12ch; }
+  .hero h1 em { color: var(--gold); font-weight: 300; }
+  .hero-body > p { color: rgba(243, 233, 220, .86); max-width: 34rem; }
+  .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+  .snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .snow i { position: absolute; top: -12px; color: #fff; opacity: .6; font-style: normal; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(160deg); } }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+  /* Dates limites */
+  .deadlines { display: grid; grid-template-columns: 1fr; gap: var(--gutter); margin-top: clamp(-2.2rem, -4vw, -1.4rem); position: relative; z-index: 3; }
+  @media (min-width: 700px) { .deadlines { grid-template-columns: 1fr 1fr; } }
+  .deadline { padding: 1.4rem 1.6rem; background: var(--ink-2); border: 1px solid var(--line); border-top: 3px solid var(--noel-red); box-shadow: 0 1.2rem 2.5rem rgba(0,0,0,.35); }
+  .deadline--nye { border-top-color: var(--noel-green); }
+  .deadline .k { color: var(--muted); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+  .deadline .v { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; margin-top: .2rem; }
+  .deadline .d { color: var(--gold); font-size: .98rem; }
+
+  /* Sections */
+  .section { padding-block: clamp(4rem, 10vw, 8rem) 0; }
+  .section h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1; letter-spacing: -.01em; }
+  .section-head { display: grid; gap: 1rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+  .section-head p { color: var(--muted); max-width: 34rem; }
+  .split { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.15fr 1fr; } .split--rev { grid-template-columns: 1fr 1.15fr; } }
+
+  /* Carte du menu */
+  .menu-card { padding: clamp(1.6rem, 4vw, 2.8rem); background: var(--ink-2); border: 1px solid var(--line); box-shadow: inset 0 0 0 6px var(--ink-2), inset 0 0 0 7px rgba(227, 184, 87, .45); }
+  .menu-price { display: flex; align-items: baseline; justify-content: center; gap: .8rem; padding-bottom: 1.2rem; }
+  .menu-price strong { font-family: var(--serif); font-weight: 400; font-size: clamp(3.2rem, 8vw, 5rem); line-height: 1; color: var(--gold); }
+  .menu-price span { color: var(--muted); }
+  .course { padding-block: 1.3rem; border-top: 1px solid var(--line); text-align: center; }
+  .course h3 { font-family: var(--sans); font-size: .85rem; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); margin-bottom: .55rem; }
+  .choice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem 1rem; }
+  .choice .opt { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 1.95rem); line-height: 1.15; }
+  .choice .or { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.15rem; }
+  .menu-end { text-align: center; color: var(--gold); letter-spacing: .5em; padding-top: .8rem; border-top: 1px solid var(--line); }
+
+  /* Photos */
+  figure { margin: 0; }
+  figcaption { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); margin-top: .7rem; line-height: 1.4; }
+  .ph { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 3; background: radial-gradient(65% 60% at 55% 45%, rgba(179, 32, 47, .6), transparent 72%), linear-gradient(170deg, #3a1a13 0%, #17100b 100%); }
+  .ph--salmon { background: radial-gradient(65% 60% at 40% 45%, rgba(232, 133, 58, .6), transparent 72%), linear-gradient(170deg, #4a2418 0%, #17100b 100%); }
+  .ph--raclette { background: radial-gradient(65% 60% at 55% 45%, rgba(227, 184, 87, .55), transparent 72%), linear-gradient(170deg, #3a2a12 0%, #17100b 100%); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+  .photo-pair { display: grid; grid-template-columns: 1fr; gap: var(--gutter); }
+  @media (min-width: 560px) and (max-width: 899px) { .photo-pair { grid-template-columns: 1fr 1fr; } }
+
+  /* Raclette */
+  .nye { background: linear-gradient(135deg, rgba(47, 93, 58, .55), rgba(23, 17, 14, 0) 80%), var(--ink-2); border: 1px solid var(--line); padding: clamp(1.6rem, 4vw, 2.8rem); display: grid; gap: 1rem; align-content: center; }
+  .nye .eyebrow { color: var(--gold); }
+  .nye h3 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.05; }
+  .nye p { color: var(--muted); }
+  .nye .when { color: var(--gold); }
+
+  /* Commander */
+  .order { display: grid; gap: 2rem; padding: clamp(1.8rem, 4vw, 3rem); border: 1px solid var(--gold); background: linear-gradient(160deg, rgba(179, 32, 47, .28), rgba(23, 17, 14, 0) 70%); text-align: center; justify-items: center; }
+  .ways { display: grid; grid-template-columns: 1fr; gap: 1rem; width: 100%; max-width: 40rem; }
+  @media (min-width: 640px) { .ways { grid-template-columns: 1fr 1fr; } }
+  .way { padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: rgba(23, 17, 14, .55); }
+  .way strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; }
+  .way span { color: var(--muted); font-size: .98rem; }
+  .phone-big { font-family: var(--serif); font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1; text-decoration: none; color: var(--gold); border-bottom: 1px solid rgba(227, 184, 87, .5); padding-bottom: .1em; }
+  .phone-big:hover { border-bottom-color: var(--gold); }
+  .note { color: var(--muted); font-size: .98rem; }
+
+  /* Pied de page */
+  footer { background: var(--ink-2); margin-top: clamp(4rem, 10vw, 8rem); padding-block: clamp(3rem, 8vw, 5.5rem) 2rem; }
+  .foot-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem var(--gutter); }
+  @media (min-width: 800px) { .foot-grid { grid-template-columns: 1.2fr 1fr; } }
+  .foot-name { font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; margin-bottom: 1.2rem; }
+  footer h2 { font-size: 1.7rem; line-height: 1.1; margin-bottom: 1rem; }
+  .foot-col p, .foot-col address { color: var(--muted); }
+  .foot-col address { color: var(--paper); margin-bottom: .8rem; }
+  .text-link { color: var(--paper); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+  table.hours { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .hours th, .hours td { padding: .6rem 0; border-top: 1px solid var(--line); vertical-align: top; font-weight: 300; }
+  .hours tr:last-child th, .hours tr:last-child td { border-bottom: 1px solid var(--line); }
+  .hours th { text-align: left; font-weight: 400; padding-right: 1rem; }
+  .hours td { text-align: right; color: var(--muted); }
+  .hours tr.closed td { font-style: italic; }
+  .legal { margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.2rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .9rem; color: var(--muted); }
+
+
+  /* Menu et raclette : colonnes centrées */
+  .menu-wrap, .nye-wrap { max-width: 52rem; margin-inline: auto; }
+
+  /* Carrousel de Noël */
+  .xmas-carousel { position: relative; }
+  .xmas-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0f0a08; border: 1px solid rgba(227, 184, 87, .6); box-shadow: 0 0 0 6px var(--ink), 0 0 0 7px rgba(227, 184, 87, .35), 0 1.5rem 3rem rgba(0, 0, 0, .45); }
+  @media (max-width: 700px) { .xmas-stage { aspect-ratio: 4 / 5; } }
+  .xmas-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s ease; }
+  .xmas-slide.is-active { opacity: 1; z-index: 1; }
+  .xmas-slide img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; transform: scale(1.04); transition: transform 7s ease-out; }
+  .xmas-slide.is-active img { transform: scale(1); }
+  .xmas-slide.fit::before { content: ""; position: absolute; inset: -24px; background: var(--bg) center / cover; filter: blur(26px) brightness(.5); }
+  .xmas-slide.fit img { object-fit: contain; transform: none; }
+  .xmas-slide.fit--wide img { inset: 6% 0 14% 0; height: 80%; }
+  .xmas-slide::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(23, 10, 8, .88)); }
+  .xmas-slide figcaption { position: absolute; z-index: 2; left: clamp(1rem, 3vw, 2rem); right: 5.5rem; bottom: clamp(1rem, 3vw, 1.8rem); margin: 0; color: var(--paper); font-family: var(--serif); font-style: normal; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.1; }
+  .xmas-slide figcaption span { display: block; font-family: var(--sans); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: .35rem; }
+  .xmas-stage::before { content: "❄ ✦ ❄"; position: absolute; z-index: 3; top: .8rem; left: 50%; transform: translateX(-50%); color: rgba(227, 184, 87, .9); letter-spacing: .6em; font-size: .9rem; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); pointer-events: none; }
+  .xmas-arrow { position: absolute; z-index: 4; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 2.8rem; height: 2.8rem; padding: 0; border: 1px solid rgba(227, 184, 87, .8); border-radius: 50%; background: rgba(23, 17, 14, .6); color: var(--gold); cursor: pointer; backdrop-filter: blur(4px); transition: background .2s ease; }
+  .xmas-arrow:hover { background: var(--noel-red); color: #fff; }
+  .xmas-arrow svg { width: 1.1rem; height: 1.1rem; }
+  .xmas-prev { left: .8rem; }
+  .xmas-next { right: .8rem; }
+  .xmas-dots { display: flex; justify-content: center; gap: .6rem; padding-top: 1.1rem; }
+  .xmas-dot { width: .7rem; height: .7rem; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: transparent; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+  .xmas-dot[aria-selected="true"] { background: var(--noel-red); border-color: var(--noel-red); transform: scale(1.25); }
+  @media (prefers-reduced-motion: reduce) { .xmas-slide, .xmas-slide img { transition: none; } }
+
+  /* Barre d'appel mobile */
+  .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: none; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px)); background: rgba(23, 17, 14, .94); backdrop-filter: blur(8px); border-top: 1px solid var(--gold); }
+  .callbar a { display: flex; justify-content: center; align-items: center; gap: .6rem; padding: .85rem; background: var(--gold); color: #1a0f08; font-weight: 500; text-decoration: none; border-radius: 2px; }
+  @media (max-width: 760px) { .callbar { display: block; } footer { padding-bottom: 6rem; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="haut">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="topbar">
+    <a class="wordmark" href="index.html">Bon Appetit</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html#plateaux">Charcuterie</a>
+      <a href="index.html#rotisserie">Rôtisserie</a>
+      <a href="index.html#fromages">Fromagerie</a>
+      <a href="noel.html" aria-current="page">Noël</a>
+      <a href="index.html#horaires">Horaires</a>
+    </nav>
+  </div>
+
+  <div class="hero-body">
+    <p class="eyebrow">Fêtes de fin d'année · Angers</p>
+    <h1>Noël &amp; <em>Nouvel An</em> à votre table.</h1>
+    <p>Un menu complet à 29,90 € et une planche de raclette pour le réveillon du 31. Commandez, on prépare, vous venez chercher.</p>
+    <div class="hero-actions">
+      <a class="btn btn--gold" href="tel:+33241697005">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+        Commander : 02 41 69 70 05
+      </a>
+      <a class="btn btn--ghost" href="#menu">Voir le menu</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="deadlines" aria-label="Dates de commande">
+      <div class="deadline">
+        <p class="k">Menu de Noël</p>
+        <p class="v">Du 1<sup>er</sup> au 18 décembre</p>
+        <p class="d">Dernière commande le 18 décembre</p>
+      </div>
+      <div class="deadline deadline--nye">
+        <p class="k">Planche de raclette du 31</p>
+        <p class="v">Du 1<sup>er</sup> au 28 décembre</p>
+        <p class="d">Dernière commande le 28 décembre</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="saveurs" aria-labelledby="t-saveurs">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="t-saveurs">Les saveurs de fête</h2>
+        <p>Un avant-goût de votre table de Noël et du réveillon.</p>
+      </div>
+      <div class="xmas-carousel" data-xmas-carousel role="region" aria-roledescription="carrousel" aria-label="Photos des spécialités de fête">
+        <div class="xmas-stage">
+          <figure class="xmas-slide is-active" aria-roledescription="diapositive" aria-label="1 sur 4">
+            <img src="noel-foie-gras.jpg" alt="Toasts de foie gras sur pain aux céréales, avec poivre et condiment" style="object-position:center 60%">
+            <figcaption><span>Entrée</span>Le foie gras</figcaption>
+          </figure>
+          <figure class="xmas-slide" aria-roledescription="diapositive" aria-label="2 sur 4">
+            <img src="noel-saumon-fume.jpg" alt="Rouleaux de saumon fumé au romarin" loading="lazy">
+            <figcaption><span>Entrée</span>Le saumon fumé</figcaption>
+          </figure>
+          <figure class="xmas-slide" aria-roledescription="diapositive" aria-label="3 sur 4">
+            <img src="noel-escargots.jpg" alt="Escargots au beurre persillé dans une poêle en fonte" loading="lazy">
+            <figcaption><span>Pour les fêtes</span>Les escargots au beurre persillé</figcaption>
+          </figure>
+          <figure class="xmas-slide" aria-roledescription="diapositive" aria-label="4 sur 4">
+            <img src="noel-raclette.jpg" alt="Planche de raclette avec fromage et charcuterie" loading="lazy" style="object-position:center 58%">
+            <figcaption><span>Réveillon du 31</span>La planche de raclette</figcaption>
+          </figure>
+          <button class="xmas-arrow xmas-prev" type="button" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="xmas-arrow xmas-next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="xmas-dots" role="tablist" aria-label="Choisir une photo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu" aria-labelledby="t-menu">
+    <div class="wrap">
+      <div class="menu-wrap">
+        <div>
+          <div class="section-head">
+            <h2 id="t-menu">Le menu de Noël</h2>
+            <p>Une entrée, un plat, un accompagnement et un fromage. À vous de choisir à chaque service.</p>
+          </div>
+          <div class="menu-card">
+            <div class="menu-price"><strong>29,90&nbsp;€</strong><span>par personne</span></div>
+
+            <div class="course">
+              <h3>Entrée</h3>
+              <div class="choice"><span class="opt">Foie gras</span><span class="or">ou</span><span class="opt">Saumon fumé</span></div>
+            </div>
+            <div class="course">
+              <h3>Plat</h3>
+              <div class="choice"><span class="opt">Chapon sauce foie gras</span><span class="or">ou</span><span class="opt">Turban de sole</span></div>
+            </div>
+            <div class="course">
+              <h3>Accompagnement</h3>
+              <div class="choice"><span class="opt">Gratin dauphinois à la truffe</span><span class="or">ou</span><span class="opt">Fagots de haricots verts</span></div>
+            </div>
+            <div class="course">
+              <h3>Fromage</h3>
+              <div class="choice"><span class="opt">¼ de Brillat-Savarin</span></div>
+            </div>
+
+            <p class="menu-end">✦ ✦ ✦</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reveillon" aria-labelledby="t-nye">
+    <div class="wrap">
+      <div class="nye-wrap">
+        <div class="nye">
+          <p class="eyebrow">Réveillon du 31 décembre</p>
+          <h3 id="t-nye">La planche de raclette</h3>
+          <p>Du fromage à raclette et de la charcuterie, prêts à poser au centre de la table pour finir l'année.</p>
+          <p class="when">Commande jusqu'au 28 décembre.</p>
+          <a class="btn btn--gold" href="tel:+33241697005" style="justify-self:start">Commander par téléphone</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commander" aria-labelledby="t-order">
+    <div class="wrap">
+      <div class="order">
+        <h2 id="t-order">Comment commander ?</h2>
+        <p>Les commandes sont ouvertes à partir du 1<sup>er</sup> décembre.</p>
+        <div class="ways">
+          <div class="way"><strong>Par téléphone</strong><span>Appelez-nous, on note votre commande.</span></div>
+          <div class="way"><strong>En main propre</strong><span>Passez directement à la boutique.</span></div>
+        </div>
+        <a class="phone-big" href="tel:+33241697005">02 41 69 70 05</a>
+        <p class="note">Noël : au plus tard le 18 décembre · 31 décembre : au plus tard le 28 décembre</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="horaires">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <p class="foot-name">Bon Appetit</p>
+        <address>18 rue Pocquet de Livonnières<br>49100 Angers</address>
+        <p><a class="text-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x480879000b8e94e5:0x5a47e3d7f608d90a?sa=X&amp;ved=1t:8290&amp;ictx=111" target="_blank" rel="noopener">Voir l'itinéraire sur Google Maps</a></p>
+        <p style="margin-top:1rem"><a class="text-link" href="mailto:f.profit@orange.fr">f.profit@orange.fr</a></p>
+        <p><a class="text-link" href="https://www.instagram.com/bonappetitangers/" target="_blank" rel="noopener">@bonappetitangers</a></p>
+      </div>
+      <div class="foot-col">
+        <h2>Horaires</h2>
+        <table class="hours">
+          <tr class="closed"><th>Lundi</th><td>Fermé</td></tr>
+          <tr><th>Mardi à samedi</th><td>8h30 – 14h00, 15h30 – 19h30</td></tr>
+          <tr><th>Dimanche</th><td>9h00 – 13h00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Bon Appetit, Angers</span>
+      <a class="text-link" href="index.html">← Retour au site</a>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+33241697005">Appeler pour commander · 02 41 69 70 05</a></div>
+
+<script>
+  (function () {
+    var s = document.querySelector('.snow');
+    if (!s) return;
+    for (var i = 0; i < 24; i++) {
+      var f = document.createElement('i');
+      f.textContent = Math.random() > .5 ? '❄' : '•';
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.fontSize = (8 + Math.random() * 14) + 'px';
+      f.style.animationDuration = (9 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 14) + 's';
+      s.appendChild(f);
+    }
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector('[data-xmas-carousel]');
+    if (!root) return;
+    var slides = [].slice.call(root.querySelectorAll('.xmas-slide'));
+    var dotsBox = root.querySelector('.xmas-dots');
+    var i = 0, timer = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = slides.map(function (_, n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'xmas-dot'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Photo ' + (n + 1));
+      b.addEventListener('click', function () { go(n); restart(); });
+      dotsBox.appendChild(b); return b;
+    });
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    }
+    function restart() { stop(); if (!reduce) timer = setInterval(function () { go(i + 1); }, 5500); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    root.querySelector('.xmas-prev').addEventListener('click', function () { go(i - 1); restart(); });
+    root.querySelector('.xmas-next').addEventListener('click', function () { go(i + 1); restart(); });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', restart);
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(i - 1); restart(); }
+      if (e.key === 'ArrowRight') { go(i + 1); restart(); }
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); }
+      x0 = null; restart();
+    });
+    go(0); restart();
+  })();
+</script>
+</body>
+</html>
